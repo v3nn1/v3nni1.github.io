@@ -220,8 +220,10 @@
             const p = pieces[current];
             lbImg.style.width = lbImg.style.height = '';
             lbImg.onload = () => {
-                let w = lbImg.naturalWidth * 0.5, h = lbImg.naturalHeight * 0.5;
-                const fit = Math.min(1, (window.innerWidth * 0.92) / w, (window.innerHeight * 0.88) / h);
+                const ZOOM_HEIGHT = 720;
+                let h = Math.min(ZOOM_HEIGHT, window.innerHeight * 0.88);
+                let w = h * lbImg.naturalWidth / lbImg.naturalHeight;
+                const fit = Math.min(1, (window.innerWidth * 0.92) / w);
                 lbImg.style.width = Math.round(w * fit) + 'px';
                 lbImg.style.height = Math.round(h * fit) + 'px';
             };

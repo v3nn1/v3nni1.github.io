@@ -256,7 +256,7 @@
             const p = pieces[current];
             lbImg.style.width = lbImg.style.height = '';
             lbImg.onload = () => {
-                const ZOOM_HEIGHT = 720;
+                const ZOOM_HEIGHT = 540;
                 let h = Math.min(ZOOM_HEIGHT, window.innerHeight * 0.88);
                 let w = h * lbImg.naturalWidth / lbImg.naturalHeight;
                 const fit = Math.min(1, (window.innerWidth * 0.92) / w);

@@ -49,7 +49,7 @@
             to { transform: translate3d(30px, 105vh, 0); }
         }
 
-        main { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 4.5rem 1.5rem 3rem; }
+        main { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 2rem 1.5rem; }
 
         header { text-align: center; margin-bottom: 3.5rem; }
         .eyebrow {
@@ -61,7 +61,7 @@
             color: #f4f1fa;
         }
         h1 em { font-style: italic; color: var(--amber); font-weight: 500; }
-        .byline { color: var(--text-dim); font-size: 0.95rem; }
+        .byline { color: var(--text-dim); font-size: 0.95rem; margin-top: 0.5rem; }
         .intro {
             max-width: 640px; margin: 1.8rem auto 0; font-size: 1.08rem; color: #d5dde8;
         }
@@ -124,29 +124,9 @@
     </style>
 </head>
 <body>
-    <div class="snow" aria-hidden="true"></div>
-
     <main>
-        <header>
-            <p class="eyebrow">A curated art selection</p>
-            <h1>Lamplight on a <em>winter night</em></h1>
-            <p class="byline">Veera Arvola · Nekobolt</p>
-            <p class="intro">
-                Hi Edin! Here are some of my pieces that might be close to what you're looking for.
-                Let me know which ones feel closest to the style you have in mind, and what you like about them.
-            </p>
-            <div class="rule"></div>
-        </header>
 
         <section class="gallery" id="gallery" aria-label="Art pieces"></section>
-
-        <footer>
-            <a href="mailto:veera@nekobolt.net">veera@nekobolt.net</a>
-            <span class="sep">·</span>
-            <a href="/">Full portfolio</a>
-            <span class="sep">·</span>
-            <a href="/2d/">2D work</a>
-        </footer>
     </main>
 
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
@@ -154,7 +134,6 @@
         <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">&#8249;</button>
         <button class="lb-btn lb-next" id="lbNext" aria-label="Next">&#8250;</button>
         <img id="lbImg" alt="">
-        <div class="cap"><strong id="lbTitle"></strong><span id="lbNote"></span></div>
     </div>
 
     <script>
@@ -165,20 +144,18 @@
                     and write e.g. "images/my_piece.webp".
                     Images already on the site can be used with a full path,
                     e.g. "/images/2d/fight_club.webp".
-            title - short name shown under the image
-            note  - one line on why it fits (optional)
+            title - short description, used as the image's alt text (not shown)
         */
         const pieces = [
             {
                 src: "/images/2d/baking_succcess_overview.webp",
-                title: "Baking Success",
-                note: "The cozy game you mentioned: one artist, one style across the whole game."
+                title: "Baking Success"
             },
         ];
 
         const gallery = document.getElementById('gallery');
         if (!pieces.length) {
-            gallery.innerHTML = '<p class="empty">Pieces coming soon.</p>';
+            
         }
         pieces.forEach((p, i) => {
             const fig = document.createElement('figure');
@@ -188,24 +165,17 @@
             img.src = p.src; img.alt = p.title; img.loading = i < 3 ? 'eager' : 'lazy';
             btn.appendChild(img);
             btn.addEventListener('click', () => openLb(i));
-            const cap = document.createElement('figcaption');
-            const h = document.createElement('h2'); h.textContent = p.title;
-            cap.appendChild(h);
-            if (p.note) { const n = document.createElement('p'); n.textContent = p.note; cap.appendChild(n); }
-            fig.append(btn, cap);
+            fig.append(btn);
             gallery.appendChild(fig);
         });
 
         const lb = document.getElementById('lightbox');
         const lbImg = document.getElementById('lbImg');
-        const lbTitle = document.getElementById('lbTitle');
-        const lbNote = document.getElementById('lbNote');
         let current = 0, lastFocus = null;
         function show(i) {
             current = (i + pieces.length) % pieces.length;
             const p = pieces[current];
             lbImg.src = p.src; lbImg.alt = p.title;
-            lbTitle.textContent = p.title; lbNote.textContent = p.note || '';
             const multi = pieces.length > 1;
             document.getElementById('lbPrev').style.display = multi ? '' : 'none';
             document.getElementById('lbNext').style.display = multi ? '' : 'none';
@@ -229,18 +199,6 @@
             if (e.key === 'ArrowLeft') show(current - 1);
             if (e.key === 'ArrowRight') show(current + 1);
         });
-
-        const snow = document.querySelector('.snow');
-        for (let i = 0; i < 40; i++) {
-            const s = document.createElement('span');
-            const size = 1.5 + Math.random() * 2.5;
-            s.style.left = (Math.random() * 100) + '%';
-            s.style.width = s.style.height = size + 'px';
-            s.style.opacity = (0.25 + Math.random() * 0.5).toFixed(2);
-            s.style.animationDuration = (12 + Math.random() * 14).toFixed(1) + 's';
-            s.style.animationDelay = (-Math.random() * 26).toFixed(1) + 's';
-            snow.appendChild(s);
-        }
     </script>
 </body>
 </html>

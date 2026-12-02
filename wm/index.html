@@ -124,6 +124,7 @@
     </style>
 </head>
 <body>
+    <div class="snow" aria-hidden="true"></div>
     <main>
 
         <section class="gallery" id="gallery" aria-label="Art pieces"></section>
@@ -199,6 +200,18 @@
             if (e.key === 'ArrowLeft') show(current - 1);
             if (e.key === 'ArrowRight') show(current + 1);
         });
+
+        const snow = document.querySelector('.snow');
+        for (let i = 0; i < 40; i++) {
+            const s = document.createElement('span');
+            const size = 1.5 + Math.random() * 2.5;
+            s.style.left = (Math.random() * 100) + '%';
+            s.style.width = s.style.height = size + 'px';
+            s.style.opacity = (0.25 + Math.random() * 0.5).toFixed(2);
+            s.style.animationDuration = (12 + Math.random() * 14).toFixed(1) + 's';
+            s.style.animationDelay = (-Math.random() * 26).toFixed(1) + 's';
+            snow.appendChild(s);
+        }
     </script>
 </body>
 </html>

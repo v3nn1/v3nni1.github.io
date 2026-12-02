@@ -70,11 +70,9 @@
             background: linear-gradient(90deg, transparent, var(--amber), transparent);
         }
 
-        .gallery {
-            display: grid; gap: 1.75rem;
-            grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-        }
+                .gallery { column-width: 320px; column-gap: 1.5rem; }
         figure {
+            break-inside: avoid; margin-bottom: 1.5rem;
             background: rgba(22, 32, 58, 0.6);
             border: 1px solid rgba(201, 214, 230, 0.12);
             border-radius: 14px; overflow: hidden;
@@ -83,9 +81,9 @@
         figure:hover { border-color: rgba(242, 180, 90, 0.45); transform: translateY(-3px); }
         figure button {
             display: block; width: 100%; border: 0; padding: 0; background: #0b1020; cursor: zoom-in;
-            aspect-ratio: 4 / 3; overflow: hidden;
+            overflow: hidden;
         }
-        figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        figure img { width: 100%; height: auto; display: block; }
         figcaption { padding: 1rem 1.15rem 1.25rem; }
         figcaption h2 {
             font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.45rem; color: #f4f1fa;
@@ -149,8 +147,52 @@
         */
         const pieces = [
             {
+                src: "images/new_year_2018.gif",
+                title: "Happy New Year, snowy night illustration"
+            },
+            {
+                src: "images/2d_characters_nova.webp",
+                title: "Alpha Polaris cover art"
+            },
+            {
+                src: "images/MOD_FL_CON_ENV_Ripper_cave_01.webp",
+                title: "Dark cave environment concept"
+            },
+            {
+                src: "images/I_C08_amon_appears_car.webp",
+                title: "Car in misty teal fog"
+            },
+            {
+                src: "images/A_Secret_Shared.webp",
+                title: "Two characters by a lake at night"
+            },
+            {
+                src: "images/rutger_rain.webp",
+                title: "Portrait in warm light and rain"
+            },
+            {
+                src: "images/I_C06_09_yuki_door_01.webp",
+                title: "Character in purple and pink light"
+            },
+            {
+                src: "images/I_C08_yuki_chair_jeong_bed_bg.webp",
+                title: "Character asleep in a chair, neon lighting"
+            },
+            {
+                src: "images/I_C05_yuki_stares_01_bg.webp",
+                title: "Character on a green sofa"
+            },
+            {
+                src: "images/I_C05_jeong_appears_01_bg.webp",
+                title: "Character with pale teal hair"
+            },
+            {
+                src: "images/Yoon_Eun_Hye.webp",
+                title: "Soft peach portrait"
+            },
+            {
                 src: "/images/2d/baking_succcess_overview.webp",
-                title: "Baking Success"
+                title: "Baking Success game art"
             },
         ];
 

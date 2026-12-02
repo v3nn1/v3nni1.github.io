@@ -1,3 +1,5 @@
 # Private notebook demo (local only)
 _rog-notebook-src/
 _rog-notebook-v2-src/
+# Original PNGs for the /wm/ page (the page uses the WebP copies)
+wm/images/*.png
